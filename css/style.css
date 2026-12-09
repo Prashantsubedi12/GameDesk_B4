@@ -1,0 +1,157 @@
+/* =========================================
+   GameDesk ONE ― デザインシステム
+   B4班 / 色・文字・余白はここだけで決める
+   ========================================= */
+:root {
+  /* 色（コントラスト比は WCAG AA で確認済み） */
+  --bg: #0B1220;          /* ベース：商品の黒 */
+  --surface: #131C2E;     /* カード・交互の背景 */
+  --raised: #1A2540;      /* 一段明るい面 */
+  --border: #26324A;
+  --text: #F5F7FB;        /* 本文 17.5:1 */
+  --text2: #B4BCCB;       /* サブ文字 9.8:1 */
+  --muted: #8A94A6;       /* 注記 5.6:1 */
+  --blue: #2563EB;        /* ボタン（白文字 5.2:1） */
+  --blue-text: #60A5FA;   /* 強調の文字 7.4:1 */
+
+  /* 書体 */
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-num: "Inter", "Noto Sans JP", sans-serif;
+
+  /* 文字の大きさ（スマホ） */
+  --fs-catch: 36px;
+  --fs-h2: 28px;
+  --fs-h3: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-note: 12px;
+
+  /* 余白（8の倍数） */
+  --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
+  --sp-6: 48px; --sp-8: 64px; --sp-10: 80px; --sp-15: 120px;
+  --side: 16px;           /* 画面の端 */
+  --section: 48px;        /* セクションの上下 */
+
+  --radius: 16px;
+  --radius-btn: 8px;
+}
+
+/* ---------- リセットと基本 ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jp);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ---------- 共通部品 ---------- */
+.container { padding: 0 var(--side); }
+.section { padding: var(--section) var(--side); }
+.section--alt { background: var(--surface); }
+
+.eyebrow {
+  font-family: var(--font-num);
+  font-size: var(--fs-note);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--blue-text);
+}
+.h2 { font-size: var(--fs-h2); font-weight: 800; line-height: 1.4; margin: 6px 0 var(--sp-3); }
+.h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; margin: var(--sp-4) 0 var(--sp-2); }
+.text2 { color: var(--text2); }
+.note { font-size: var(--fs-note); color: var(--muted); }
+.blue { color: var(--blue-text); }
+.num { font-family: var(--font-num); font-weight: 800; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue); color: #fff;
+  font-weight: 700; border-radius: var(--radius-btn);
+  transition: background 0.2s;
+}
+.btn:hover { background: #1D4ED8; }
+.btn--s { height: 36px; padding: 0 var(--sp-2); font-size: var(--fs-small); }
+.btn--m { height: 44px; padding: 0 var(--sp-3); }
+.btn--l { height: 56px; padding: 0 var(--sp-4); font-size: 18px; width: 100%; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.chip {
+  display: inline-block; font-size: var(--fs-note); color: var(--blue-text);
+  background: rgba(37, 99, 235, 0.18); border-radius: 99px; padding: 4px 12px;
+}
+.photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.logo { font-family: var(--font-num); font-weight: 800; font-size: 20px; }
+.logo span { color: var(--blue-text); }
+
+/* ---------- ヘッダー ---------- */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px var(--side);
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.header__right { display: flex; align-items: center; gap: var(--sp-2); }
+.menu-btn {
+  display: flex; flex-direction: column; gap: 4px;
+  background: none; border: 0; padding: 8px; cursor: pointer;
+}
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--text); }
+
+.gnav { display: none; }                 /* スマホ：最初は閉じている */
+.gnav.is-open {
+  display: block; position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.gnav a { display: block; padding: var(--sp-2) var(--side); border-top: 1px solid var(--border); }
+.gnav a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- リード ---------- */
+.hero { padding: var(--sp-3) var(--side) var(--sp-6); }
+.hero__catch { font-size: var(--fs-catch); font-weight: 900; line-height: 1.3; margin: var(--sp-2) 0; }
+.hero__photo { height: 232px; margin-top: var(--sp-3); }
+.hero__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1); margin-top: var(--sp-2); }
+.hero__facts .card { padding: 12px; }
+.dots { display: flex; gap: var(--sp-1); align-items: center; margin-top: 12px; }
+.dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--muted); }
+.dots i:first-child { width: 24px; background: var(--blue-text); }
+
+/* ---------- フッター ---------- */
+.footer { padding: var(--sp-4) var(--side); border-top: 1px solid var(--border); font-size: var(--fs-small); }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0; color: var(--text2); }
+
+/* =========================================
+   PC（768px以上）
+   ========================================= */
+@media (min-width: 768px) {
+  :root {
+    --fs-catch: 56px; --fs-h2: 32px; --fs-h3: 24px;
+    --side: 120px; --section: 80px;
+  }
+  .sp-only { display: none !important; }     /* PCでは別ページに分ける部分 */
+
+  .menu-btn { display: none; }
+  .header { padding: 16px var(--side); }
+  .gnav { display: block; position: static; background: none; border: 0; }
+  .gnav ul { display: flex; gap: 40px; }
+  .gnav a { padding: 0; border: 0; font-size: var(--fs-small); color: var(--text2); }
+  .gnav a[aria-current="page"] { color: var(--text); }
+
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: var(--sp-8); align-items: center;
+    padding: var(--sp-8) var(--side) var(--sp-10);
+  }
+  .hero__photo { height: 440px; margin-top: 0; order: -1; }
+  .hero__facts { gap: var(--sp-2); margin-top: var(--sp-4); }
+
+  .footer { display: flex; justify-content: space-between; padding: 40px var(--side); background: var(--surface); }
+}

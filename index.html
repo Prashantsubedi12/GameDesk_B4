@@ -4,12 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GameDesk ONE｜6畳でも、ゲームも課題もこの1台。</title>
+  <meta name="description" content="幅120cm・奥行60cmで6畳の部屋にも置けるゲーミングデスク。収納ラック・LEDライト・配線トレー・ヘッドホンフック付きで16,800円（税込・想定）。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header></header>
-  <main></main>
-  <footer></footer>
+
+  <!-- A ヘッダー（共通） -->
+  <header class="header">
+    <a href="index.html" class="logo">GameDesk <span>ONE</span></a>
+
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html" aria-current="page">トップ</a></li>
+        <li><a href="features.html" data-sp="#features">機能</a></li>
+        <li><a href="usage.html" data-sp="#usage">使い方</a></li>
+        <li><a href="spec.html" data-sp="#spec">スペック・価格</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__right">
+      <a href="purchase.html" class="btn btn--s">購入する</a>
+      <button class="menu-btn" id="menuBtn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- B リード -->
+    <section class="hero">
+      <div>
+        <span class="chip">学生のためのゲーミングデスク</span>
+        <h1 class="hero__catch">6畳でも、<br>ゲームも課題も<br><span class="blue">この1台。</span></h1>
+        <p class="text2">幅120cm・奥行60cmで、6畳の部屋にも置けるゲーミングデスク。収納ラック・LEDライト・配線トレー・ヘッドホンフックが最初から付いています。</p>
+
+        <div class="hero__facts">
+          <div class="card">
+            <p class="note">サイズ（幅×奥行×高さ）</p>
+            <p class="num" style="font-size:20px">120×60×75<small>cm</small></p>
+          </div>
+          <div class="card">
+            <p class="note">価格</p>
+            <p class="num" style="font-size:24px">16,800<small>円</small></p>
+            <p class="note">税込（想定）</p>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px">※画像はイメージです（AI生成・B5提供）</p>
+      </div>
+
+      <div>
+        <div class="photo hero__photo">
+          <img src="images/room-image.jpg" alt="6畳の部屋に置いたGameDesk ONE。モニターとキーボードを置き、青いLEDが光っている" width="1528" height="996">
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- C〜G は次のステップで追加 -->
+  </main>
+
+  <!-- H フッター（共通） -->
+  <footer class="footer">
+    <div>
+      <a href="index.html" class="logo">GameDesk <span>ONE</span></a>
+      <p class="note" style="margin-top:8px">※画像はイメージです（AI生成・B5提供）／価格は想定です<br>制作：B4班　依頼：B5班</p>
+    </div>
+    <nav aria-label="フッターメニュー">
+      <ul class="footer__nav">
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="features.html">機能</a></li>
+        <li><a href="usage.html">使い方</a></li>
+        <li><a href="spec.html">スペック・価格</a></li>
+        <li><a href="purchase.html">購入する</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
