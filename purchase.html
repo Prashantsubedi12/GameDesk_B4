@@ -44,7 +44,27 @@
     <section class="section" style="padding-top:0">
       <div class="buy">
         <div>
-          <div class="photo"><img src="images/desk-image.jpg" alt="GameDesk ONE 本体" width="1532" height="996"></div>
+          <div class="slider" id="slider" aria-label="商品の写真">
+            <div class="photo"><img src="images/desk-image.jpg" alt="GameDesk ONE 本体。左に3段の収納ラック、天板の奥に青いLED、右の脚にヘッドホンフック"></div>
+            <div class="photo"><img src="images/room-image.jpg" alt="6畳の部屋に置いたGameDesk ONE。モニターとキーボードを置き、青いLEDが光っている" loading="lazy"></div>
+            <div class="photo"><img src="images/feature-rack.jpg" alt="収納ラックにゲーム機・コントローラー・本を置いたところ" loading="lazy"></div>
+            <div class="photo"><img src="images/feature-led.jpg" alt="天板のふちで青く光るLEDライトとリモコン" loading="lazy"></div>
+            <div class="photo"><img src="images/feature-tray.jpg" alt="天板の下の配線トレーに電源タップとケーブルをまとめたところ" loading="lazy"></div>
+            <div class="photo"><img src="images/feature-hook.jpg" alt="デスクの横のフックにかけたヘッドホン" style="object-position:center 40%" loading="lazy"></div>
+          </div>
+          <div class="slider-ui">
+            <button class="slider-arrow" id="prev" type="button" aria-label="前の写真">‹</button>
+            <div class="dots" id="dots">
+              <button type="button" aria-label="1枚目：デスク本体" aria-current="true"></button>
+              <button type="button" aria-label="2枚目：部屋に置いた写真"></button>
+              <button type="button" aria-label="3枚目：収納ラック"></button>
+              <button type="button" aria-label="4枚目：LEDライト"></button>
+              <button type="button" aria-label="5枚目：配線トレー"></button>
+              <button type="button" aria-label="6枚目：ヘッドホンフック"></button>
+            </div>
+            <button class="slider-arrow" id="next" type="button" aria-label="次の写真">›</button>
+            <span class="note sp-only">スワイプで写真を切りかえ（押すと大きく見られます）</span>
+          </div>
           <h2 class="h2 mt-2">GameDesk ONE</h2>
           <p class="text2">幅120×奥行60×高さ75cm／黒<br>収納ラック・LEDライト・配線トレー・ヘッドホンフック付き</p>
         </div>

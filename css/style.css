@@ -349,3 +349,6 @@ button { font: inherit; color: inherit; }
   font-size: 22px; line-height: 1; cursor: pointer;
 }
 .lightbox__close:hover { background: var(--raised); }
+
+/* 購入ページのスライダー（写真の高さは .buy .photo と同じ） */
+.buy .slider-ui { margin-bottom: var(--sp-1); }
